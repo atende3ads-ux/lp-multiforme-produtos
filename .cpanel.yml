@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/produtos.multiformeinox.com.br
+    - export BKP=$HOME/backup-produtos-site-antigo
+    - 'if [ ! -d "$BKP" ]; then mkdir -p "$BKP"; for f in index.html assets forms Produtos Produtos.zip "Novo Documento de Texto.txt"; do if [ -e "$DEPLOYPATH/$f" ]; then mv "$DEPLOYPATH/$f" "$BKP/"; fi; done; fi'
+    - /bin/cp -R index.html style.css visual.css app.js robots.txt assets obrigado $DEPLOYPATH/
